@@ -1,0 +1,67 @@
+# QuestAPI_0037 — Data Siswa
+
+Aplikasi Android Kotlin + Jetpack Compose untuk menampilkan daftar siswa dan menambahkan data siswa melalui REST API PHP.
+
+## Cakupan tugas
+
+- **Home:** mengambil dan menampilkan daftar dari `bacateman.php`, termasuk status memuat, kosong, dan gagal.
+- **Entry:** memvalidasi nama, alamat, dan telepon, lalu mengirim JSON ke `insertTM.php`.
+- Navigasi hanya memakai Home dan Entry. Fitur Edit dan Detail belum dibuat sesuai arahan tugas.
+- `MainActivity` memakai `Scaffold` untuk memberi padding konten; Manifest mendaftarkan `AplikasiDataSiswa` dan mengizinkan HTTP lokal.
+
+## API PHP
+
+Sumber API yang digunakan: `/Users/user/Documents/Gabut-Code/API_PHP`.
+
+| Operasi | Endpoint | Bentuk data |
+| --- | --- | --- |
+| Daftar siswa | `GET /bacateman.php` | Array objek dengan `id`, `nama`, `alamat`, `telpon` |
+| Tambah siswa | `POST /insertTM.php` | JSON `{ "nama": "...", "alamat": "...", "telpon": "..." }` |
+
+API PHP memakai database `TIUMY` dan tabel `teman`. Jika tabel belum ada, struktur minimalnya:
+
+```sql
+CREATE DATABASE IF NOT EXISTS TIUMY;
+USE TIUMY;
+
+CREATE TABLE IF NOT EXISTS teman (
+    id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    nama VARCHAR(100) NOT NULL,
+    alamat VARCHAR(255) NOT NULL,
+    telpon VARCHAR(32) NOT NULL
+);
+```
+
+Salin tiga file PHP ke `htdocs/umyTI/` pada XAMPP, lalu nyalakan Apache dan MySQL. Emulator Android memakai alamat host `10.0.2.2`, sehingga URL default aplikasi adalah `http://10.0.2.2/umyTI/`.
+
+URL dapat diganti saat build dengan properti Gradle `apiBaseUrl` (sertakan garis miring di akhir):
+
+```sh
+./gradlew :app:assembleDebug -PapiBaseUrl=http://10.0.2.2/umyTI/
+```
+
+Untuk perangkat fisik, ganti host tersebut dengan alamat IP komputer pada jaringan lokal.
+
+## Screenshot operasi
+
+Screenshot berikut menunjukkan alur Home → Entry → simpan → daftar Home diperbarui. Data di screenshot adalah data contoh fiktif dari server uji lokal dengan kontrak endpoint yang sama; database asli pada folder API tidak dibaca atau diubah saat dokumentasi ini dibuat.
+
+### 1. Home menampilkan data dari endpoint daftar
+
+![Daftar siswa pada Home](docs/screenshots/home-daftar-siswa.png)
+
+### 2. Entry dengan tiga kolom terisi dan valid
+
+![Form Entry siswa](docs/screenshots/entry-form-siswa.png)
+
+### 3. Home setelah operasi tambah berhasil
+
+![Daftar siswa setelah penyimpanan](docs/screenshots/home-setelah-simpan.png)
+
+## Build
+
+```sh
+./gradlew :app:assembleDebug
+```
+
+APK debug berada di `app/build/outputs/apk/debug/app-debug.apk`.
