@@ -4,7 +4,8 @@
     <string name="back">Kembali</string>
     <string name="nama">Nama siswa</string>
     <string name="alamat">Alamat</string>
-    <string name="telpon">Nomor telepon</string>
+    <string name="telpon">Nomor telepon (13 digit)</string>
+    <string name="telpon_hint">Gunakan tepat 13 digit angka.</string>
     <string name="required_field">Semua kolom wajib diisi</string>
     <string name="btn_submit">Simpan data</string>
     <string name="retry">Coba lagi</string>

@@ -73,5 +73,6 @@ class EntryViewModel(
     private fun validasiInput(detailSiswa: DetailSiswa): Boolean =
         detailSiswa.nama.isNotBlank() &&
             detailSiswa.alamat.isNotBlank() &&
-            detailSiswa.telpon.isNotBlank()
+            detailSiswa.telpon.length == 13 &&
+            detailSiswa.telpon.all { it.isDigit() }
 }

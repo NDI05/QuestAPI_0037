@@ -156,6 +156,7 @@ private fun FormTambahSiswa(
             label = { Text(stringResource(R.string.telpon)) },
             modifier = Modifier.fillMaxWidth(),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
+            supportingText = { Text(stringResource(R.string.telpon_hint)) },
             singleLine = true
         )
     }
