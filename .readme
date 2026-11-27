@@ -18,7 +18,7 @@ Sumber API yang digunakan: `/Users/user/Documents/Gabut-Code/API_PHP`.
 | Daftar siswa | `GET /bacateman.php` | Array objek dengan `id`, `nama`, `alamat`, `telpon` |
 | Tambah siswa | `POST /insertTM.php` | JSON `{ "nama": "...", "alamat": "...", "telpon": "..." }` |
 
-API PHP memakai database `TIUMY` dan tabel `teman`. Jika tabel belum ada, struktur minimalnya:
+API PHP memakai database `TIUMY` dan tabel `Teman` (query di file PHP menulis `teman`; MySQL pada mesin ini menerima keduanya). Kolom telepon di database bertipe `CHAR(13)`, sehingga form sekarang mewajibkan tepat 13 digit. Jika tabel belum ada, struktur minimalnya:
 
 ```sql
 CREATE DATABASE IF NOT EXISTS TIUMY;
@@ -32,21 +32,31 @@ CREATE TABLE IF NOT EXISTS teman (
 );
 ```
 
-Salin tiga file PHP ke `htdocs/umyTI/` pada XAMPP, lalu nyalakan Apache dan MySQL. Emulator Android memakai alamat host `10.0.2.2`, sehingga URL default aplikasi adalah `http://10.0.2.2/umyTI/`.
+Folder `API_PHP` berada di luar project Android dan tidak otomatis dijalankan oleh Gradle. Sebelumnya URL default menunjuk ke folder XAMPP `htdocs/umyTI/`, bukan ke folder PHP yang Anda berikan. URL default sekarang memakai `http://10.0.2.2:8000/`, dan skrip berikut menyajikan langsung file dari `../API_PHP`:
+
+```sh
+./scripts/start-api.sh
+```
+
+Pastikan service MySQL berjalan. Dari project Android, cek API tanpa menampilkan isi baris siswa:
+
+```sh
+curl -fsS http://127.0.0.1:8000/bacateman.php | jq 'length'
+```
 
 URL dapat diganti saat build dengan properti Gradle `apiBaseUrl` (sertakan garis miring di akhir):
 
 ```sh
-./gradlew :app:assembleDebug -PapiBaseUrl=http://10.0.2.2/umyTI/
+./gradlew :app:assembleDebug -PapiBaseUrl=http://10.0.2.2:8000/
 ```
 
-Untuk perangkat fisik, ganti host tersebut dengan alamat IP komputer pada jaringan lokal.
+Untuk perangkat fisik, ganti host `10.0.2.2` dengan alamat IP komputer pada jaringan lokal dan pertahankan port `8000`.
 
 ## Screenshot operasi
 
-Screenshot berikut menunjukkan alur Home → Entry → simpan → daftar Home diperbarui. Data di screenshot adalah data contoh fiktif dari server uji lokal dengan kontrak endpoint yang sama; database asli pada folder API tidak dibaca atau diubah saat dokumentasi ini dibuat.
+Screenshot berikut adalah contoh UI dengan data fiktif dari server uji; screenshot ini **bukan bukti isi database asli**. Aplikasi kini memakai PHP dari folder `API_PHP` secara default. Jangan mengganti screenshot ini dengan data asli yang berisi nama, alamat, atau nomor telepon siswa sebelum memastikan data tersebut aman untuk dipublikasikan.
 
-### 1. Home menampilkan data dari endpoint daftar
+### 1. Contoh tampilan Home
 
 ![Daftar siswa pada Home](docs/screenshots/home-daftar-siswa.png)
 
@@ -54,7 +64,7 @@ Screenshot berikut menunjukkan alur Home → Entry → simpan → daftar Home di
 
 ![Form Entry siswa](docs/screenshots/entry-form-siswa.png)
 
-### 3. Home setelah operasi tambah berhasil
+### 3. Contoh tampilan setelah operasi tambah pada server uji
 
 ![Daftar siswa setelah penyimpanan](docs/screenshots/home-setelah-simpan.png)
 
