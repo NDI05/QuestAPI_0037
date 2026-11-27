@@ -41,6 +41,7 @@ fun HomeScreen(
     modifier: Modifier = Modifier,
     viewModel: HomeViewModel = viewModel(factory = PenyediaViewModel.Factory)
 ) {
+    val addStudentDescription = stringResource(R.string.add_student)
     Scaffold(
         modifier = modifier,
         topBar = {
@@ -53,7 +54,7 @@ fun HomeScreen(
             FloatingActionButton(
                 onClick = navigateToItemEntry,
                 modifier = Modifier.semantics {
-                    contentDescription = "${stringResource(R.string.add_student)}"
+                    contentDescription = addStudentDescription
                 }
             ) {
                 Text(text = "+", style = MaterialTheme.typography.headlineSmall)
