@@ -24,4 +24,3 @@ dependencyResolutionManagement {
 
 rootProject.name = "QuestAPI_0037"
 include(":app")
- 
