@@ -5,7 +5,7 @@ import com.example.mydatasiswa.apiservice.ServiceApiSiswa
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
 import retrofit2.Retrofit
-import retrofit2.converter.kotlinx.serialization.asConverterFactory
+import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 
 interface ContainerApp {
     val repositoryDataSiswa: RepositoryDataSiswa
