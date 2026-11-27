@@ -5,7 +5,7 @@ plugins {
 }
 
 val apiBaseUrl = providers.gradleProperty("apiBaseUrl")
-    .orElse("http://10.0.2.2/umyTI/")
+    .orElse("http://10.0.2.2:8000/")
     .get()
 
 android {
