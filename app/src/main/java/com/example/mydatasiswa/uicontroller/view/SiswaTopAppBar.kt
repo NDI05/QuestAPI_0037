@@ -38,6 +38,6 @@ fun SiswaTopAppBar(
                 }
             }
         },
-        colors = TopAppBarDefaults.centerAlignedTopAppBarColors()
+        colors = TopAppBarDefaults.topAppBarColors()
     )
 }
