@@ -33,13 +33,17 @@ import com.example.mydatasiswa.uicontroller.viewmodel.PenyediaViewModel
 @Composable
 fun EntrySiswaScreen(
     navigateBack: () -> Unit,
+    onSaveCompleted: () -> Unit = {},
     modifier: Modifier = Modifier,
     viewModel: EntryViewModel = viewModel(factory = PenyediaViewModel.Factory)
 ) {
     val uiState = viewModel.uiStateSiswa
 
     LaunchedEffect(uiState.submissionCompleted) {
-        if (uiState.submissionCompleted) navigateBack()
+        if (uiState.submissionCompleted) {
+            onSaveCompleted()
+            navigateBack()
+        }
     }
 
     Scaffold(
