@@ -1,4 +1,4 @@
-package com.nusadataindonesia.pertemuankeduabelas.ui.theme
+package com.example.mydatasiswa.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
