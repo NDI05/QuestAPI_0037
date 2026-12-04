@@ -136,7 +136,7 @@ private fun DaftarSiswa(siswa: List<DataSiswa>, onSiswaClick: (Int) -> Unit, mod
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
                     Text(
-                        text = "Daftar siswa",
+                        text = stringResource(R.string.student_list),
                         style = MaterialTheme.typography.headlineSmall,
                         fontWeight = FontWeight.SemiBold
                     )
