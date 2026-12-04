@@ -25,4 +25,8 @@
     <string name="konfirmasi_hapus">Hapus data siswa ini?</string>
     <string name="batal">Batal</string>
     <string name="delete_error">Data belum berhasil dihapus. Coba lagi.</string>
+    <string name="entry_heading">Data siswa baru</string>
+    <string name="entry_description">Isi semua kolom untuk menyimpan data ke server.</string>
+    <string name="saving">Menyimpan…</string>
+    <string name="student_list">Daftar siswa</string>
 </resources>
