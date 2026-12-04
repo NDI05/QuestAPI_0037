@@ -126,7 +126,7 @@ private fun EntrySiswaBody(
 }
 
 @Composable
-private fun FormTambahSiswa(
+fun FormTambahSiswa(
     detailSiswa: DetailSiswa,
     onValueChange: (DetailSiswa) -> Unit,
     modifier: Modifier = Modifier

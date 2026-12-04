@@ -24,4 +24,5 @@
     <string name="hapus_siswa">Hapus siswa</string>
     <string name="konfirmasi_hapus">Hapus data siswa ini?</string>
     <string name="batal">Batal</string>
+    <string name="delete_error">Data belum berhasil dihapus. Coba lagi.</string>
 </resources>
