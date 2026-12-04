@@ -19,4 +19,9 @@
     <string name="submit_error">Data belum berhasil disimpan. Coba lagi.</string>
     <string name="network_error">Server tidak dapat dihubungi. Periksa koneksi lalu coba lagi.</string>
     <string name="add_student">Tambah siswa</string>
+    <string name="detail_siswa">Detail siswa</string>
+    <string name="edit_siswa">Edit siswa</string>
+    <string name="hapus_siswa">Hapus siswa</string>
+    <string name="konfirmasi_hapus">Hapus data siswa ini?</string>
+    <string name="batal">Batal</string>
 </resources>
