@@ -34,7 +34,7 @@ fun SiswaTopAppBar(
                     onClick = navigateUp,
                     modifier = Modifier.semantics { contentDescription = backDescription }
                 ) {
-                    Text(text = "←", fontSize = 24.sp)
+                    Text(text = stringResource(R.string.back_symbol), fontSize = 24.sp)
                 }
             }
         },
