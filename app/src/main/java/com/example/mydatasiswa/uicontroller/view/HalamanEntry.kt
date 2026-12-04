@@ -82,12 +82,12 @@ private fun EntrySiswaBody(
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(
-                text = "Data siswa baru",
+                text = stringResource(R.string.entry_heading),
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.SemiBold
             )
             Text(
-                text = "Isi semua kolom untuk menyimpan data ke server.",
+                text = stringResource(R.string.entry_description),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -117,7 +117,7 @@ private fun EntrySiswaBody(
                     modifier = Modifier.padding(end = 12.dp),
                     strokeWidth = 2.dp
                 )
-                Text(text = "Menyimpan…")
+                Text(text = stringResource(R.string.saving))
             } else {
                 Text(text = stringResource(R.string.btn_submit), fontSize = 16.sp)
             }
