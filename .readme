@@ -1,99 +1,13 @@
-# QuestAPI_0037 — Data Siswa
-
-Aplikasi Android Kotlin + Jetpack Compose untuk menampilkan daftar siswa dan menambahkan data siswa melalui REST API PHP.
-
-## Cakupan tugas
-
-- **Home:** mengambil dan menampilkan daftar dari `bacateman.php`, termasuk status memuat, kosong, dan gagal.
-- **Entry:** memvalidasi nama, alamat, dan telepon, lalu mengirim JSON ke `insertTM.php`.
-- **Detail:** menampilkan data satu siswa dan menyediakan konfirmasi hapus.
-- **Edit:** memuat data siswa, memvalidasi perubahan, dan menyimpannya melalui API.
-- Home diperbarui setelah tambah, edit, dan hapus.
-- `MainActivity` memakai `Scaffold` untuk memberi padding konten; Manifest mendaftarkan `AplikasiDataSiswa` dan mengizinkan HTTP lokal.
-
-## API PHP
-
-Sumber API lokal berada di folder `../API_PHP`; endpoint tambahan untuk Activity 10 tersedia dalam folder `api/`.
-
-| Operasi | Endpoint | Bentuk data |
-| --- | --- | --- |
-| Daftar siswa | `GET /bacateman.php` | Array objek dengan `id`, `nama`, `alamat`, `telpon` |
-| Tambah siswa | `POST /insertTM.php` | JSON `{ "nama": "...", "alamat": "...", "telpon": "..." }` |
-| Detail siswa | `GET /baca1Teman.php?id=…` | Objek siswa |
-| Edit siswa | `PUT /editTM.php?id=…` | JSON nama, alamat, dan telpon |
-| Hapus siswa | `DELETE /deleteTM.php?id=…` | Konfirmasi penghapusan |
-
-API PHP memakai database `TIUMY` dan tabel `Teman` (query di file PHP menulis `teman`; MySQL pada mesin ini menerima keduanya). Kolom telepon di database bertipe `CHAR(13)`, sehingga form sekarang mewajibkan tepat 13 digit. Jika tabel belum ada, struktur minimalnya:
-
-```sql
-CREATE DATABASE IF NOT EXISTS TIUMY;
-USE TIUMY;
-
-CREATE TABLE IF NOT EXISTS Teman (
-    id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-    nama VARCHAR(100) NOT NULL,
-    alamat TEXT NOT NULL,
-    telpon CHAR(13) NOT NULL
-);
-```
-
-Folder `API_PHP` berada di luar project Android dan tidak otomatis dijalankan oleh Gradle. Sebelumnya URL default menunjuk ke folder XAMPP `htdocs/umyTI/`, bukan ke folder PHP yang Anda berikan. URL default sekarang memakai `http://10.0.2.2:8000/`, dan skrip berikut menyajikan langsung file dari `../API_PHP`:
-
-```sh
-./scripts/install-api-extensions.sh
-./scripts/start-api.sh
-```
-
-Pastikan service MySQL berjalan. Dari project Android, cek API tanpa menampilkan isi baris siswa:
-
-```sh
-curl -fsS http://127.0.0.1:8000/bacateman.php | jq 'length'
-```
-
-URL dapat diganti saat build dengan properti Gradle `apiBaseUrl` (sertakan garis miring di akhir):
-
-```sh
-./gradlew :app:assembleDebug -PapiBaseUrl=http://10.0.2.2:8000/
-```
-
-Untuk perangkat fisik, ganti host `10.0.2.2` dengan alamat IP komputer pada jaringan lokal dan pertahankan port `8000`.
-
-## Koneksi PHP/MySQL yang diverifikasi
-
-Build default sudah dijalankan di emulator dengan server dari `scripts/start-api.sh`. Aplikasi menerima `GET /bacateman.php` dan `POST /insertTM.php` dengan HTTP 200. Satu data uji sementara masuk ke `TIUMY.Teman`, lalu dihapus kembali; database berakhir dengan jumlah baris yang sama seperti sebelum uji. Nilai baris database tidak disalin ke screenshot atau README.
-
-## Screenshot operasi Activity 10
-
-Alur berikut dijalankan di Android Emulator dengan endpoint PHP proyek dan database MySQL terpisah untuk data contoh. Data ditambahkan, dibaca, diubah, dan dihapus melalui aplikasi.
-
-### Tambah siswa
-
 ![Form tambah siswa sebelum disimpan](docs/screenshots/activity-10/01-tambah.png)
-
-### Baca daftar siswa
 
 ![Home setelah siswa berhasil ditambahkan](docs/screenshots/activity-10/02-daftar.png)
 
-### Baca detail siswa
-
 ![Detail siswa yang dipilih dari Home](docs/screenshots/activity-10/03-detail.png)
-
-### Edit siswa
 
 ![Form edit dengan alamat baru](docs/screenshots/activity-10/04-edit.png)
 
 ![Detail setelah alamat baru tersimpan](docs/screenshots/activity-10/05-hasil-edit.png)
 
-### Hapus siswa
-
 ![Konfirmasi sebelum menghapus siswa](docs/screenshots/activity-10/06-konfirmasi-hapus.png)
 
 ![Home kembali kosong setelah penghapusan](docs/screenshots/activity-10/07-setelah-hapus.png)
-
-## Build
-
-```sh
-./gradlew :app:assembleDebug
-```
-
-APK debug berada di `app/build/outputs/apk/debug/app-debug.apk`.
