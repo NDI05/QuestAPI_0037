@@ -29,4 +29,6 @@
     <string name="entry_description">Isi semua kolom untuk menyimpan data ke server.</string>
     <string name="saving">Menyimpan…</string>
     <string name="student_list">Daftar siswa</string>
+    <string name="add_symbol">+</string>
+    <string name="back_symbol">←</string>
 </resources>
