@@ -1,6 +1,7 @@
 package com.example.mydatasiswa.uicontroller.view
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -38,6 +39,7 @@ import com.example.mydatasiswa.uicontroller.viewmodel.StatusUiSiswa
 @Composable
 fun HomeScreen(
     navigateToItemEntry: () -> Unit,
+    navigateToDetail: (Int) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: HomeViewModel = viewModel(factory = PenyediaViewModel.Factory)
 ) {
@@ -64,6 +66,7 @@ fun HomeScreen(
         HomeBody(
             statusUiSiswa = viewModel.listSiswa,
             retryAction = viewModel::loadSiswa,
+            onSiswaClick = navigateToDetail,
             modifier = Modifier.padding(innerPadding)
         )
     }
@@ -73,6 +76,7 @@ fun HomeScreen(
 private fun HomeBody(
     statusUiSiswa: StatusUiSiswa,
     retryAction: () -> Unit,
+    onSiswaClick: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
     when (statusUiSiswa) {
@@ -109,14 +113,14 @@ private fun HomeBody(
                     )
                 }
             } else {
-                DaftarSiswa(statusUiSiswa.siswa, modifier)
+                DaftarSiswa(statusUiSiswa.siswa, onSiswaClick, modifier)
             }
         }
     }
 }
 
 @Composable
-private fun DaftarSiswa(siswa: List<DataSiswa>, modifier: Modifier = Modifier) {
+private fun DaftarSiswa(siswa: List<DataSiswa>, onSiswaClick: (Int) -> Unit, modifier: Modifier = Modifier) {
     LazyColumn(
         modifier = modifier.fillMaxSize(),
         contentPadding = PaddingValues(horizontal = 20.dp, vertical = 24.dp),
@@ -144,7 +148,7 @@ private fun DaftarSiswa(siswa: List<DataSiswa>, modifier: Modifier = Modifier) {
             }
         }
         items(items = siswa, key = { it.id }) { siswaItem ->
-            KartuSiswa(siswa = siswaItem)
+            KartuSiswa(siswa = siswaItem, modifier = Modifier.clickable { onSiswaClick(siswaItem.id) })
         }
     }
 }
