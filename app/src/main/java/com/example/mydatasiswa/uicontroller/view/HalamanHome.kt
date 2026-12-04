@@ -59,7 +59,7 @@ fun HomeScreen(
                     contentDescription = addStudentDescription
                 }
             ) {
-                Text(text = "+", style = MaterialTheme.typography.headlineSmall)
+                Text(text = stringResource(R.string.add_symbol), style = MaterialTheme.typography.headlineSmall)
             }
         }
     ) { innerPadding ->
