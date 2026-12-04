@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/koneks.php';
 header('Content-Type: application/json; charset=utf-8');
+if ($_SERVER['REQUEST_METHOD'] !== 'PUT') { http_response_code(405); echo json_encode(['error' => 'Method not allowed']); exit; }
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 $data = json_decode(file_get_contents('php://input'), true);
 if (!$id || $id < 1 || !is_array($data)) { http_response_code(400); echo json_encode(['error' => 'Invalid request']); exit; }
