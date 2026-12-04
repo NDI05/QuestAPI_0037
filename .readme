@@ -62,21 +62,33 @@ Untuk perangkat fisik, ganti host `10.0.2.2` dengan alamat IP komputer pada jari
 
 Build default sudah dijalankan di emulator dengan server dari `scripts/start-api.sh`. Aplikasi menerima `GET /bacateman.php` dan `POST /insertTM.php` dengan HTTP 200. Satu data uji sementara masuk ke `TIUMY.Teman`, lalu dihapus kembali; database berakhir dengan jumlah baris yang sama seperti sebelum uji. Nilai baris database tidak disalin ke screenshot atau README.
 
-## Screenshot operasi
+## Screenshot operasi Activity 10
 
-Screenshot berikut adalah contoh UI dengan data fiktif dari server uji; screenshot ini **bukan bukti isi database asli**. Aplikasi kini memakai PHP dari folder `API_PHP` secara default. Jangan mengganti screenshot ini dengan data asli yang berisi nama, alamat, atau nomor telepon siswa sebelum memastikan data tersebut aman untuk dipublikasikan.
+Alur berikut dijalankan di Android Emulator dengan endpoint PHP proyek dan database MySQL terpisah untuk data contoh. Data ditambahkan, dibaca, diubah, dan dihapus melalui aplikasi.
 
-### 1. Contoh tampilan Home
+### Tambah siswa
 
-![Daftar siswa pada Home](docs/screenshots/home-daftar-siswa.png)
+![Form tambah siswa sebelum disimpan](docs/screenshots/activity-10/01-tambah.png)
 
-### 2. Entry dengan tiga kolom terisi dan valid
+### Baca daftar siswa
 
-![Form Entry siswa](docs/screenshots/entry-form-siswa.png)
+![Home setelah siswa berhasil ditambahkan](docs/screenshots/activity-10/02-daftar.png)
 
-### 3. Contoh tampilan setelah operasi tambah pada server uji
+### Baca detail siswa
 
-![Daftar siswa setelah penyimpanan](docs/screenshots/home-setelah-simpan.png)
+![Detail siswa yang dipilih dari Home](docs/screenshots/activity-10/03-detail.png)
+
+### Edit siswa
+
+![Form edit dengan alamat baru](docs/screenshots/activity-10/04-edit.png)
+
+![Detail setelah alamat baru tersimpan](docs/screenshots/activity-10/05-hasil-edit.png)
+
+### Hapus siswa
+
+![Konfirmasi sebelum menghapus siswa](docs/screenshots/activity-10/06-konfirmasi-hapus.png)
+
+![Home kembali kosong setelah penghapusan](docs/screenshots/activity-10/07-setelah-hapus.png)
 
 ## Build
 
