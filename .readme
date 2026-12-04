@@ -6,17 +6,22 @@ Aplikasi Android Kotlin + Jetpack Compose untuk menampilkan daftar siswa dan men
 
 - **Home:** mengambil dan menampilkan daftar dari `bacateman.php`, termasuk status memuat, kosong, dan gagal.
 - **Entry:** memvalidasi nama, alamat, dan telepon, lalu mengirim JSON ke `insertTM.php`.
-- Navigasi hanya memakai Home dan Entry. Fitur Edit dan Detail belum dibuat sesuai arahan tugas.
+- **Detail:** menampilkan data satu siswa dan menyediakan konfirmasi hapus.
+- **Edit:** memuat data siswa, memvalidasi perubahan, dan menyimpannya melalui API.
+- Home diperbarui setelah tambah, edit, dan hapus.
 - `MainActivity` memakai `Scaffold` untuk memberi padding konten; Manifest mendaftarkan `AplikasiDataSiswa` dan mengizinkan HTTP lokal.
 
 ## API PHP
 
-Sumber API yang digunakan: `/Users/user/Documents/Gabut-Code/API_PHP`.
+Sumber API lokal berada di folder `../API_PHP`; endpoint tambahan untuk Activity 10 tersedia dalam folder `api/`.
 
 | Operasi | Endpoint | Bentuk data |
 | --- | --- | --- |
 | Daftar siswa | `GET /bacateman.php` | Array objek dengan `id`, `nama`, `alamat`, `telpon` |
 | Tambah siswa | `POST /insertTM.php` | JSON `{ "nama": "...", "alamat": "...", "telpon": "..." }` |
+| Detail siswa | `GET /baca1Teman.php?id=…` | Objek siswa |
+| Edit siswa | `PUT /editTM.php?id=…` | JSON nama, alamat, dan telpon |
+| Hapus siswa | `DELETE /deleteTM.php?id=…` | Konfirmasi penghapusan |
 
 API PHP memakai database `TIUMY` dan tabel `Teman` (query di file PHP menulis `teman`; MySQL pada mesin ini menerima keduanya). Kolom telepon di database bertipe `CHAR(13)`, sehingga form sekarang mewajibkan tepat 13 digit. Jika tabel belum ada, struktur minimalnya:
 
@@ -35,6 +40,7 @@ CREATE TABLE IF NOT EXISTS Teman (
 Folder `API_PHP` berada di luar project Android dan tidak otomatis dijalankan oleh Gradle. Sebelumnya URL default menunjuk ke folder XAMPP `htdocs/umyTI/`, bukan ke folder PHP yang Anda berikan. URL default sekarang memakai `http://10.0.2.2:8000/`, dan skrip berikut menyajikan langsung file dari `../API_PHP`:
 
 ```sh
+./scripts/install-api-extensions.sh
 ./scripts/start-api.sh
 ```
 
