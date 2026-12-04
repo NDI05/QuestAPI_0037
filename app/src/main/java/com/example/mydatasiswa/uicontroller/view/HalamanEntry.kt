@@ -100,7 +100,7 @@ private fun EntrySiswaBody(
 
         uiState.errorMessage?.let { message ->
             Text(
-                text = message,
+                text = stringResource(message),
                 color = MaterialTheme.colorScheme.error,
                 style = MaterialTheme.typography.bodyMedium
             )

@@ -6,6 +6,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.mydatasiswa.modeldata.DataSiswa
+import com.example.mydatasiswa.R
 import com.example.mydatasiswa.repositori.RepositoryDataSiswa
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
@@ -22,7 +23,7 @@ data class UIStateSiswa(
     val detailSiswa: DetailSiswa = DetailSiswa(),
     val isEntryValid: Boolean = false,
     val isSubmitting: Boolean = false,
-    val errorMessage: String? = null,
+    val errorMessage: Int? = null,
     val submissionCompleted: Boolean = false
 )
 
@@ -53,14 +54,14 @@ class EntryViewModel(
                 } else {
                     uiStateSiswa.copy(
                         isSubmitting = false,
-                        errorMessage = "Data belum berhasil disimpan. Coba lagi."
+                        errorMessage = R.string.submit_error
                     )
                 }
             } catch (exception: Exception) {
                 if (exception is CancellationException) throw exception
                 uiStateSiswa = uiStateSiswa.copy(
                     isSubmitting = false,
-                    errorMessage = "Server tidak dapat dihubungi. Periksa koneksi lalu coba lagi."
+                    errorMessage = R.string.network_error
                 )
             }
         }
